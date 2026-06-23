@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Photo Gallery</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#111;
+            color:white;
+            text-align:center;
+        }
+        .gallery img{
+            width:250px;
+            margin:10px;
+            border-radius:10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My Professional Gallery</h1>
+
+<input type="file" id="upload" multiple>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+const upload = document.getElementById("upload");
+const gallery = document.getElementById("gallery");
+
+upload.addEventListener("change", function(){
+    [...this.files].forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e){
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            gallery.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    });
+});
+</script>
+
+</body>
+</html>
